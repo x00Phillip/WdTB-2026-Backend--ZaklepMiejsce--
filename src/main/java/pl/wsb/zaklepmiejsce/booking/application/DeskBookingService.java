@@ -3,6 +3,7 @@ package pl.wsb.zaklepmiejsce.booking.application;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pl.wsb.zaklepmiejsce.account.repository.UserAccountRepository;
+import pl.wsb.zaklepmiejsce.booking.entity.DeskBooking;
 import pl.wsb.zaklepmiejsce.booking.repository.DeskBookingRepository;
 import pl.wsb.zaklepmiejsce.desk.repository.DeskRepository;
 
@@ -18,5 +19,9 @@ public class DeskBookingService {
         this.bookings = bookings;
         this.desks = desks;
         this.accounts = accounts;
+    }
+
+    private DeskBooking find(Long id) {
+        return bookings.findById(id).orElseThrow(() -> new DeskBookingNotFoundException(id));
     }
 }
