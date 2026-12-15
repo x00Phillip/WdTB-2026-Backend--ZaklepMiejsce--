@@ -8,6 +8,7 @@ import pl.wsb.zaklepmiejsce.booking.dto.DeskTypeRevenueResponseDTO;
 import pl.wsb.zaklepmiejsce.booking.entity.BookingStatus;
 import pl.wsb.zaklepmiejsce.booking.entity.DeskBooking;
 import pl.wsb.zaklepmiejsce.booking.repository.DeskBookingRepository;
+import pl.wsb.zaklepmiejsce.desk.entity.DeskType;
 import pl.wsb.zaklepmiejsce.desk.repository.DeskRepository;
 
 import java.util.List;
@@ -34,6 +35,22 @@ public class DeskBookingService {
 
     public List<DeskTypeRevenueResponseDTO> revenueByDeskType() {
         return bookings.revenueByDeskType(PAID_STATUSES).stream().map(DeskTypeRevenueResponseDTO::from).toList();
+    }
+
+    public List<DeskBookingResponseDTO> byDeskType(DeskType deskType) {
+        return bookings.findByDesk_DeskTypeOrderByBookingDateDesc(deskType).stream()
+                .map(DeskBookingResponseDTO::from)
+                .toList();
+    }
+
+    @Transactional
+    public DeskBookingResponseDTO changeStatus(Long id, BookingStatus status) {
+        DeskBooking booking = find(id);
+        if (booking.getStatus() == BookingStatus.CANCELLED) {
+            throw new BookingAlreadyCancelledException(id);
+        }
+        booking.changeStatus(status);
+        return DeskBookingResponseDTO.from(booking);
     }
 
     private DeskBooking find(Long id) {
