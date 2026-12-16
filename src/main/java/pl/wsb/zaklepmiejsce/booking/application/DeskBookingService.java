@@ -2,20 +2,17 @@ package pl.wsb.zaklepmiejsce.booking.application;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import pl.wsb.zaklepmiejsce.account.domain.UserAccount;
 import pl.wsb.zaklepmiejsce.account.repository.UserAccountRepository;
 import pl.wsb.zaklepmiejsce.booking.dto.DeskBookingResponseDTO;
 import pl.wsb.zaklepmiejsce.booking.dto.DeskTypeRevenueResponseDTO;
+import pl.wsb.zaklepmiejsce.booking.dto.NewDeskBookingRequestDTO;
 import pl.wsb.zaklepmiejsce.booking.entity.BookingStatus;
 import pl.wsb.zaklepmiejsce.booking.entity.DeskBooking;
 import pl.wsb.zaklepmiejsce.booking.repository.DeskBookingRepository;
+import pl.wsb.zaklepmiejsce.desk.entity.Desk;
 import pl.wsb.zaklepmiejsce.desk.entity.DeskType;
 import pl.wsb.zaklepmiejsce.desk.repository.DeskRepository;
-import java.util.List;
-import pl.wsb.zaklepmiejsce.booking.dto.DeskBookingResponseDTO;
-import pl.wsb.zaklepmiejsce.account.domain.UserAccount;
-import pl.wsb.zaklepmiejsce.booking.dto.NewDeskBookingRequestDTO;
-import pl.wsb.zaklepmiejsce.booking.entity.BookingStatus;
-import pl.wsb.zaklepmiejsce.desk.entity.Desk;
 
 import java.util.List;
 
@@ -37,6 +34,10 @@ public class DeskBookingService {
 
     public List<DeskBookingResponseDTO> all() {
         return bookings.findAll().stream()
+                .map(DeskBookingResponseDTO::from)
+                .toList();
+    }
+
     public DeskBookingResponseDTO byId(Long id) {
         return DeskBookingResponseDTO.from(find(id));
     }
@@ -75,6 +76,9 @@ public class DeskBookingService {
 
         DeskBooking saved = bookings.save(booking);
         return DeskBookingResponseDTO.from(saved);
+    }
+
+    @Transactional
     public DeskBookingResponseDTO changeStatus(Long id, BookingStatus status) {
         DeskBooking booking = find(id);
         if (booking.getStatus() == BookingStatus.CANCELLED) {
