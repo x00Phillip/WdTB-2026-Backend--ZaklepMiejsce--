@@ -92,4 +92,8 @@ public class DeskBooking {
     public UserAccount getUserAccount() {
         return userAccount;
     }
+
+    public void changeStatus(BookingStatus status) {
+        this.status = status;
+    }
 }
