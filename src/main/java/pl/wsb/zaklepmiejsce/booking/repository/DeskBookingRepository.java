@@ -7,6 +7,7 @@ import pl.wsb.zaklepmiejsce.booking.entity.BookingStatus;
 import pl.wsb.zaklepmiejsce.booking.entity.DeskBooking;
 import pl.wsb.zaklepmiejsce.desk.entity.DeskType;
 
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 
@@ -17,6 +18,8 @@ public interface DeskBookingRepository extends JpaRepository<DeskBooking, Long> 
     List<DeskBooking> findByUserAccount_Email(String email);
 
     List<DeskBooking> findByDesk_DeskTypeOrderByBookingDateDesc(DeskType deskType);
+
+    boolean existsByDesk_IdAndBookingDateAndStatusNot(Long deskId, LocalDate bookingDate, BookingStatus status);
 
     @Query("""
             select d.deskType as deskType, count(b) as bookings, sum(d.dailyFee) as totalFees
